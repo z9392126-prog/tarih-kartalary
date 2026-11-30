@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Қазақстан тарихы: карталар</title>
+<meta name="description" content="Қазақстан тарихы бойынша тарихи карталар: үлкейтіп, кез келген бөлігін жақыннан қараңыз.">
+<meta name="theme-color" content="#2B2118">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232B2118'/%3E%3Cpath d='M14 18l12-5 12 5 12-5v33l-12 5-12-5-12 5z' fill='none' stroke='%23D9A441' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M26 13v33M38 18v33' stroke='%23D9A441' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=PT+Sans:wght@400;700&display=swap">
+<style>
+/* Atlas on parchment: dark leather header, era shelves of map cards; viewer = full-screen dark stage with pan/zoom, minimap, compass buttons */
+:root{
+  color-scheme:light;
+  --bg:#F4EDDF; --paper:#FBF7EE; --ink:#241B12; --muted:#6E6254; --line:#D8CCB6;
+  --leather:#2B2118; --leather-ink:#F3E9D6; --gold:#B07A1E; --gold-hi:#D9A441; --accent:#8C2F1B;
+  --f-serif:"PT Serif",Georgia,serif; --f-sans:"PT Sans","Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#17130F; --paper:#211B15; --ink:#F0E6D4; --muted:#B3A690; --line:#3A3127;
+  --leather:#0F0B08; --gold:#D9A441; --accent:#E0795C; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f-sans)}
+h1,h2,h3{font-family:var(--f-serif);margin:0;text-wrap:balance}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold-hi);outline-offset:2px}
+header.top{background:var(--leather);color:var(--leather-ink);padding-top:env(safe-area-inset-top)}
+header.top .wrap{padding-block:34px 30px;display:grid;gap:10px}
+.eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--gold-hi);margin:0}
+header h1{font-size:clamp(34px,6vw,58px);line-height:1.04}
+header p.lede{margin:0;max-width:60ch;opacity:.88}
+.how{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px;font-size:15px;opacity:.85}
+.how span::before{content:"◆ ";color:var(--gold-hi)}
+nav.eras{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.eras .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav.eras button{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 16px;font-weight:700;font-size:15px}
+nav.eras button[aria-pressed=true]{background:var(--leather);color:var(--leather-ink);border-color:var(--leather)}
+main .wrap{padding-block:24px 56px}
+section.era{margin-bottom:34px}
+.era-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:16px}
+.era-head h2{font-size:28px}
+.era-head span{color:var(--muted);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{display:flex;flex-direction:column;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:0;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(36,27,18,.14)}
+.card .ph{aspect-ratio:4/3;background:#E7DCC7 center/cover no-repeat;position:relative;border-bottom:1px solid var(--line)}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;left:10px;top:10px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:3px}
+.card .tx{padding:12px 14px 14px;display:grid;gap:4px}
+.card h3{font-size:19px;line-height:1.2}
+.card .per{font-size:14px;color:var(--gold);font-weight:700}
+.card .ds{font-size:14.5px;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{padding-block:18px 36px}
+footer a{color:inherit}
+
+/* viewer */
+.viewer{position:fixed;inset:0;z-index:20;background:#1A1510;color:#F3E9D6;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
+.viewer[hidden]{display:none}
+.vbar{display:flex;align-items:center;gap:10px;padding:10px max(12px,env(safe-area-inset-left));padding-top:max(10px,env(safe-area-inset-top));background:rgba(15,11,8,.92);border-bottom:1px solid rgba(255,255,255,.08)}
+.vbar h2{font-size:19px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vbar h2 small{font-family:var(--f-sans);font-size:14px;font-weight:400;opacity:.7;margin-left:8px}
+.ib{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);border-radius:6px;min-width:42px;height:42px;padding:0 12px;font-weight:700;font-size:16px;display:inline-grid;place-items:center}
+.ib:hover{background:rgba(255,255,255,.14)}
+.stage{position:relative;overflow:hidden;touch-action:none;cursor:grab;background:#120E0A}
+.stage.drag{cursor:grabbing}
+.stage img.map{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;-webkit-user-drag:none;max-width:none;image-rendering:auto}
+.stage.anim img.map{transition:transform .35s ease}
+.load{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(0,0,0,.7);padding:6px 14px;border-radius:999px;font-size:14px;pointer-events:none}
+.ctrl{position:absolute;right:12px;top:12px;display:grid;gap:6px}
+.ctrl .ib{background:rgba(20,15,10,.82)}
+.compass{position:absolute;left:12px;top:12px;display:grid;grid-template-columns:repeat(3,auto);gap:4px;background:rgba(20,15,10,.82);padding:6px;border-radius:8px;border:1px solid rgba(255,255,255,.15)}
+.compass button{border:0;background:transparent;border-radius:5px;padding:5px 8px;font-size:13px;font-weight:700;color:#F3E9D6;min-height:32px}
+.compass button:hover{background:rgba(255,255,255,.14)}
+.compass .c{color:var(--gold-hi)}
+.mini{position:absolute;right:12px;bottom:12px;width:min(200px,34vw);border:1px solid rgba(255,255,255,.35);background:#000;box-shadow:0 4px 18px rgba(0,0,0,.5);cursor:pointer}
+.mini img{display:block;width:100%;opacity:.85}
+.mini i{position:absolute;border:2px solid var(--gold-hi);background:rgba(217,164,65,.15);pointer-events:none}
+.vinfo{padding:10px max(14px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-bottom));background:rgba(15,11,8,.92);border-top:1px solid rgba(255,255,255,.08);font-size:15px;display:grid;gap:4px;max-height:30vh;overflow:auto}
+.vinfo p{margin:0}
+.vinfo .src{font-size:13px;opacity:.7}
+.vinfo a{color:var(--gold-hi)}
+.zoomlabel{position:absolute;left:12px;bottom:12px;background:rgba(20,15,10,.82);padding:4px 10px;border-radius:999px;font-size:13px;pointer-events:none}
+@media (max-width:640px){
+  .compass{top:auto;bottom:12px;left:12px}
+  .zoomlabel{display:none}
+  .mini{width:120px}
+  .vinfo .ds{display:none}
+}
+@media (prefers-reduced-motion:reduce){.card,.stage.anim img.map{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <p class="eyebrow">Қазақстан тарихы</p>
+  <h1>Тарихи карталар</h1>
+  <p class="lede">Сақ, ғұн дәуірінен Алаш автономиясына дейін. Картаны ашып, кез келген жерін үлкейтіп, жақыннан қараңыз.</p>
+  <div class="how"><span>Телефонда екі саусақпен үлкейтіңіз</span><span>Компьютерде тінтуір дөңгелегімен</span><span>«Оңтүстік», «Солтүстік» батырмалары</span></div>
+</div></header>
+<nav class="eras" aria-label="Дәуірлер"><div class="wrap" id="eras"></div></nav>
+<main><div class="wrap" id="list"></div></main>
+<footer><div class="wrap">
+  Карталар <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> ашық қорынан алынды. Әр картаның авторы мен лицензиясы карта ашылғанда төменде көрсетіледі.
+</div></footer>
+
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vtitle">
+  <div class="vbar">
+    <button class="ib" id="vclose" aria-label="Жабу">←</button>
+    <h2 id="vtitle"></h2>
+    <button class="ib" id="vprev" aria-label="Алдыңғы карта">‹</button>
+    <button class="ib" id="vnext" aria-label="Келесі карта">›</button>
+  </div>
+  <div class="stage" id="stage">
+    <img class="map" id="vimg" alt="" draggable="false">
+    <div class="load" id="vload">Карта жүктелуде…</div>
+    <div class="compass" aria-label="Картаның бөлігін үлкейту">
+      <button data-go="nw">↖</button><button data-go="n">Солтүстік</button><button data-go="ne">↗</button>
+      <button data-go="w">Батыс</button><button data-go="c" class="c">Орталық</button><button data-go="e">Шығыс</button>
+      <button data-go="sw">↙</button><button data-go="s">Оңтүстік</button><button data-go="se">↘</button>
+    </div>
+    <div class="ctrl">
+      <button class="ib" id="zin" aria-label="Үлкейту">+</button>
+      <button class="ib" id="zout" aria-label="Кішірейту">−</button>
+      <button class="ib" id="zfit" aria-label="Толық карта" title="Толық карта">⤢</button>
+    </div>
+    <div class="mini" id="mini" aria-hidden="true"><img id="mimg" alt=""><i id="mrect"></i></div>
+    <div class="zoomlabel" id="zlabel"></div>
+  </div>
+  <div class="vinfo">
+    <p class="ds" id="vdesc"></p>
+    <p class="src" id="vsrc"></p>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var ERAS = [["all", "Барлығы"], ["ancient", "Ежелгі дәуір"], ["middle", "Орта ғасырлар"], ["khanate", "Қазақ хандығы"], ["modern", "Жаңа заман"], ["ant", "Көне карталар"]];
+  var ERA_NAME = { ancient: "Ежелгі дәуір", middle: "Орта ғасырлар", khanate: "Қазақ хандығы", modern: "Жаңа заман" };
+  var $ = function (s) { return document.querySelector(s); };
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  /* ---------- image URLs: ask Wikimedia for exact thumbnail links ---------- */
+  var URLS = {}; // f -> {t500, t1280, full, fw, fh}
+  function commonsPage(f) { return "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(f.replace(/ /g, "_")); }
+  function api(width) {
+    var u = "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url%7Csize&iiurlwidth=" + width + "&titles=" + encodeURIComponent(MAPS.map(function (m) { return "File:" + m.f; }).join("|"));
+    return fetch(u).then(function (r) { return r.json(); }).then(function (j) {
+      var out = {}, norm = {};
+      (j.query.normalized || []).forEach(function (n) { norm[n.to] = n.from; });
+      Object.keys(j.query.pages).forEach(function (k) {
+        var p = j.query.pages[k], ii = p.imageinfo && p.imageinfo[0]; if (!ii) return;
+        var title = (norm[p.title] || p.title).replace(/^File:/, "");
+        out[title] = ii; out[p.title.replace(/^File:/, "")] = ii;
+      });
+      return out;
+    });
+  }
+  var ready = Promise.all([api(500), api(1280), api(3840)]).then(function (r) {
+    MAPS.forEach(function (m) {
+      var a = r[0][m.f], b = r[1][m.f], c = r[2][m.f]; if (!a || !c) return;
+      var big = c.width > 3840;
+      URLS[m.f] = { t500: a.thumburl || a.url, t1280: (b && b.thumburl) || a.url, full: big ? c.thumburl : c.url, fw: big ? c.thumbwidth : c.width, fh: big ? c.thumbheight : c.height };
+    });
+  }).catch(function () {});
+
+  /* ---------- list ---------- */
+  var filter = "all";
+  function card(m, i) {
+    return '<button class="card" data-i="' + i + '"><div class="ph"><img loading="lazy" alt="" data-f="' + esc(m.f) + '">' + (m.ant ? '<span class="badge">Көне карта</span>' : "") + "</div>" +
+      '<div class="tx"><span class="per">' + esc(m.p) + "</span><h3>" + esc(m.t) + '</h3><span class="ds">' + esc(m.d) + "</span></div></button>";
+  }
+  function renderList() {
+    $("#eras").innerHTML = ERAS.map(function (e) { return '<button data-era="' + e[0] + '" aria-pressed="' + (filter === e[0]) + '">' + e[1] + "</button>"; }).join("");
+    var html = "";
+    if (filter === "ant") {
+      html = '<section class="era"><div class="era-head"><h2>Көне карталар</h2><span>Сол дәуірде салынған нағыз карталар</span></div><div class="grid">' +
+        MAPS.map(function (m, i) { return m.ant ? card(m, i) : ""; }).join("") + "</div></section>";
+    } else {
+      ["ancient", "middle", "khanate", "modern"].forEach(function (era) {
+        if (filter !== "all" && filter !== era) return;
+        var items = MAPS.map(function (m, i) { return m.era === era ? card(m, i) : ""; }).join("");
+        var n = MAPS.filter(function (m) { return m.era === era; }).length;
+        html += '<section class="era"><div class="era-head"><h2>' + ERA_NAME[era] + "</h2><span>" + n + " карта</span></div>" + '<div class="grid">' + items + "</div></section>";
+      });
+    }
+    $("#list").innerHTML = html;
+    ready.then(fillThumbs);
+  }
+  function fillThumbs() {
+    document.querySelectorAll("img[data-f]").forEach(function (im) { var u = URLS[im.getAttribute("data-f")]; if (u && !im.src) im.src = u.t500; });
+  }
+  $("#eras").addEventListener("click", function (e) { var b = e.target.closest("[data-era]"); if (!b) return; filter = b.getAttribute("data-era"); renderList(); window.scrollTo({ top: $("header.top").offsetHeight, behavior: "smooth" }); });
+  $("#list").addEventListener("click", function (e) { var b = e.target.closest("[data-i]"); if (b) openMap(+b.getAttribute("data-i"), true); });
+
+  /* ---------- viewer: pan / zoom ---------- */
+  var stage = $("#stage"), img = $("#vimg"), cur = -1;
+  var W = 1, H = 1, s = 1, tx = 0, ty = 0, fit = 1, loadToken = 0;
+  function sw() { return stage.clientWidth; } function sh() { return stage.clientHeight; }
+  function maxS() { return Math.max(fit * 10, 1.5); }
+  function clamp() {
+    var w = W * s, h = H * s, cw = sw(), ch = sh();
+    if (w <= cw) tx = (cw - w) / 2; else tx = Math.min(0, Math.max(cw - w, tx));
+    if (h <= ch) ty = (ch - h) / 2; else ty = Math.min(0, Math.max(ch - h, ty));
+  }
+  function apply(anim) {
+    clamp();
+    stage.classList.toggle("anim", !!anim);
+    img.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + s + ")";
+    var p = Math.round(s / fit * 100);
+    $("#zlabel").textContent = p + "%";
+    var mw = $("#mini").clientWidth, k = mw / W;
+    var r = $("#mrect");
+    var x0 = Math.max(0, -tx / s), y0 = Math.max(0, -ty / s), x1 = Math.min(W, (sw() - tx) / s), y1 = Math.min(H, (sh() - ty) / s);
+    r.style.left = x0 * k + "px"; r.style.top = y0 * k + "px"; r.style.width = Math.max(4, (x1 - x0) * k) + "px"; r.style.height = Math.max(4, (y1 - y0) * k) + "px";
+    $("#mini").style.display = s > fit * 1.05 ? "" : "none";
+  }
+  function zoomAt(ns, px, py, anim) {
+    ns = Math.max(fit, Math.min(maxS(), ns));
+    var ix = (px - tx) / s, iy = (py - ty) / s;
+    s = ns; tx = px - ix * s; ty = py - iy * s; apply(anim);
+  }
+  function centerOn(ix, iy, ns, anim) {
+    s = Math.max(fit, Math.min(maxS(), ns)); tx = sw() / 2 - ix * s; ty = sh() / 2 - iy * s; apply(anim);
+  }
+  function fitAll(anim) { fit = Math.min(sw() / W, sh() / H); s = fit; tx = 0; ty = 0; apply(anim); }
+
+  function openMap(i, push) {
+    cur = i; var m = MAPS[i], tok = ++loadToken;
+    $("#viewer").hidden = false; document.body.style.overflow = "hidden";
+    $("#vtitle").innerHTML = esc(m.t) + "<small>" + esc(m.p) + "</small>";
+    $("#vdesc").textContent = m.d;
+    $("#vsrc").innerHTML = "Карта: " + esc(m.a) + " · " + esc(m.l) + ' · <a href="' + commonsPage(m.f) + '" target="_blank" rel="noopener">Wikimedia Commons</a>';
+    $("#vload").hidden = false; $("#vload").textContent = "Карта жүктелуде…";
+    if (push && location.hash !== "#k" + i) history.pushState({ k: i }, "", "#k" + i);
+    ready.then(function () {
+      if (tok !== loadToken) return;
+      var u = URLS[m.f];
+      if (!u) { $("#vload").textContent = "Карта жүктелмеді. Интернетті тексеріңіз."; return; }
+      W = u.fw; H = u.fh;
+      img.style.width = W + "px"; img.style.height = H + "px";
+      img.src = u.t1280; $("#mimg").src = u.t500;
+      fitAll(false);
+      var full = new Image();
+      full.onload = function () { if (tok !== loadToken) return; img.src = u.full; $("#vload").hidden = true; };
+      full.onerror = function () { if (tok === loadToken) $("#vload").hidden = true; };
+      full.src = u.full;
+    });
+  }
+  function closeMap() { $("#viewer").hidden = true; document.body.style.overflow = ""; loadToken++; img.removeAttribute("src"); }
+  $("#vclose").addEventListener("click", function () { if (history.state && history.state.k != null) history.back(); else closeMap(); });
+  window.addEventListener("popstate", function () { var m = /^#k(\d+)$/.exec(location.hash); if (m) openMap(+m[1], false); else closeMap(); });
+  $("#vprev").addEventListener("click", function () { openMap((cur - 1 + MAPS.length) % MAPS.length, false); history.replaceState({ k: cur }, "", "#k" + cur); });
+  $("#vnext").addEventListener("click", function () { openMap((cur + 1) % MAPS.length, false); history.replaceState({ k: cur }, "", "#k" + cur); });
+  $("#zin").addEventListener("click", function () { zoomAt(s * 1.6, sw() / 2, sh() / 2, true); });
+  $("#zout").addEventListener("click", function () { zoomAt(s / 1.6, sw() / 2, sh() / 2, true); });
+  $("#zfit").addEventListener("click", function () { fitAll(true); });
+  var GO = { nw: [.25, .25], n: [.5, .25], ne: [.75, .25], w: [.25, .5], c: [.5, .5], e: [.75, .5], sw: [.25, .75], s: [.5, .75], se: [.75, .75] };
+  document.querySelector(".compass").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-go]"); if (!b) return; var g = GO[b.getAttribute("data-go")];
+    centerOn(W * g[0], H * g[1], Math.max(fit * 2.2, s), true);
+  });
+  $("#mini").addEventListener("click", function (e) {
+    var r = this.getBoundingClientRect(); centerOn((e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H, s, true);
+  });
+  stage.addEventListener("wheel", function (e) {
+    e.preventDefault(); var r = stage.getBoundingClientRect();
+    zoomAt(s * Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0018)), e.clientX - r.left, e.clientY - r.top, false);
+  }, { passive: false });
+  var pts = new Map(), last = null, pinch = null, lastTap = 0;
+  stage.addEventListener("pointerdown", function (e) {
+    if (e.target.closest(".compass,.ctrl,.mini")) return;
+    stage.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); stage.classList.add("drag");
+    if (pts.size === 1) {
+      last = { x: e.clientX, y: e.clientY };
+      var now = Date.now(), r = stage.getBoundingClientRect();
+      if (now - lastTap < 300) { if (s > fit * 3) fitAll(true); else zoomAt(s * 2.2, e.clientX - r.left, e.clientY - r.top, true); lastTap = 0; } else lastTap = now;
+    }
+    if (pts.size === 2) { var a = Array.from(pts.values()); pinch = { d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y), s: s }; }
+  });
+  stage.addEventListener("pointermove", function (e) {
+    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    var r = stage.getBoundingClientRect();
+    if (pts.size === 2 && pinch) {
+      var a = Array.from(pts.values()), d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
+      zoomAt(pinch.s * d / pinch.d, (a[0].x + a[1].x) / 2 - r.left, (a[0].y + a[1].y) / 2 - r.top, false);
+    } else if (pts.size === 1 && last) {
+      tx += e.clientX - last.x; ty += e.clientY - last.y; last = { x: e.clientX, y: e.clientY }; apply(false);
+    }
+  });
+  function up(e) { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (pts.size === 1) { var a = Array.from(pts.values())[0]; last = { x: a.x, y: a.y }; } if (!pts.size) { last = null; stage.classList.remove("drag"); } }
+  stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
+  window.addEventListener("resize", function () { if (!$("#viewer").hidden) { var keep = s / fit; fit = Math.min(sw() / W, sh() / H); s = fit * keep; apply(false); } });
+  document.addEventListener("keydown", function (e) {
+    if ($("#viewer").hidden) return;
+    if (e.key === "Escape") $("#vclose").click();
+    else if (e.key === "+" || e.key === "=") $("#zin").click();
+    else if (e.key === "-") $("#zout").click();
+    else if (e.key === "0") $("#zfit").click();
+    else if (e.key === "ArrowLeft") { tx += 80; apply(true); } else if (e.key === "ArrowRight") { tx -= 80; apply(true); }
+    else if (e.key === "ArrowUp") { ty += 80; apply(true); } else if (e.key === "ArrowDown") { ty -= 80; apply(true); }
+  });
+
+  renderList();
+  var m0 = /^#k(\d+)$/.exec(location.hash); if (m0 && MAPS[+m0[1]]) { var k0 = +m0[1]; history.replaceState(null, "", location.pathname + location.search); history.pushState({ k: k0 }, "", "#k" + k0); openMap(k0, false); }
+})();
+</script>
+</body>
+</html>
